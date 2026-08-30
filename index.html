@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jeeyu 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #ffe4ec;
+    --pink-deep: #f7a8c4;
+    --pink-deeper: #e8799f;
+    --lilac: #ecdfff;
+    --lilac-deep: #cbb2f0;
+    --sky: #dbf1ff;
+    --sky-deep: #a9dcf7;
+    --mint: #dcf7e7;
+    --mint-deep: #a9e6c1;
+    --cream: #fffaf5;
+    --gold: #f4d58d;
+    --ink: #6b4a5a;
+    --ink-soft: #9c7c8c;
+    --white: #ffffff;
+    --shadow-soft: 0 8px 24px rgba(200,140,170,0.25);
+    --shadow-deep: 0 18px 40px rgba(180,120,160,0.3);
+    --radius: 26px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(180deg, #fff0f5 0%, #eef4ff 35%, #f3ecff 65%, #fff0f5 100%);
+    color: var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', cursive;
+  }
+
+  .script{
+    font-family:'Caveat', cursive;
+  }
+
+  /* ---------- Floating ambient background ---------- */
+  #bg-float{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .floaty{
+    position:absolute; font-size:28px; opacity:0.5;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 4px 6px rgba(200,150,180,0.25));
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(110vh) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.55;}
+    90%{opacity:0.5;}
+    100%{ transform: translateY(-10vh) translateX(30px) rotate(360deg); opacity:0;}
+  }
+
+  /* ---------- GATE / PASSWORD SCREENS ---------- */
+  .gate{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(160deg, var(--pink) 0%, var(--lilac) 50%, var(--sky) 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    padding:20px;
+  }
+  .gate.hidden{
+    opacity:0; visibility:hidden; transform: scale(1.05);
+    pointer-events:none;
+  }
+
+  .gate-card{
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255,255,255,0.9);
+    border-radius: 32px;
+    padding: 48px 40px;
+    max-width: 460px;
+    width:100%;
+    text-align:center;
+    box-shadow: var(--shadow-deep);
+    transform-style: preserve-3d;
+    animation: cardFloat 5s ease-in-out infinite;
+    position:relative;
+  }
+
+  @keyframes cardFloat{
+    0%,100%{ transform: translateY(0) rotateX(0deg);}
+    50%{ transform: translateY(-10px) rotateX(2deg);}
+  }
+
+  .lock-icon{
+    font-size:64px;
+    display:inline-block;
+    margin-bottom:10px;
+    animation: lockWiggle 2.4s ease-in-out infinite;
+  }
+  @keyframes lockWiggle{
+    0%,100%{transform:rotate(0deg) scale(1);}
+    10%{transform:rotate(-8deg) scale(1.05);}
+    20%{transform:rotate(8deg) scale(1.05);}
+    30%{transform:rotate(-4deg) scale(1);}
+  }
+
+  .gate-card h2{
+    font-size:1.7rem;
+    color: var(--pink-deeper);
+    margin-bottom:8px;
+  }
+  .gate-card p{
+    color: var(--ink-soft);
+    font-size:0.98rem;
+    margin-bottom:22px;
+    line-height:1.5;
+  }
+
+  .pass-input{
+    width:100%;
+    padding:16px 20px;
+    border-radius:18px;
+    border:2px solid var(--pink-deep);
+    background: var(--white);
+    font-family:'Quicksand', sans-serif;
+    font-size:1.1rem;
+    text-align:center;
+    letter-spacing:3px;
+    color: var(--ink);
+    outline:none;
+    transition: all 0.25s ease;
+    margin-bottom:14px;
+  }
+  .pass-input:focus{
+    border-color: var(--pink-deeper);
+    box-shadow: 0 0 0 5px rgba(247,168,196,0.3);
+    transform: scale(1.02);
+  }
+  .pass-input.shake{
+    animation: shake 0.45s ease;
+    border-color:#e88;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-10px);}
+    40%{transform:translateX(10px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(6px);}
+  }
+
+  .btn{
+    font-family:'Baloo 2', cursive;
+    font-size:1.05rem;
+    padding:14px 32px;
+    border:none;
+    border-radius:20px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-deeper));
+    color:white;
+    cursor:pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover{
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: var(--shadow-deep);
+  }
+  .btn:active{ transform: translateY(0px) scale(0.98); }
+
+  .hint{
+    margin-top:16px;
+    font-size:0.85rem;
+    color: var(--ink-soft);
+    opacity:0.8;
+  }
+
+  .error-msg{
+    color:#d8607f;
+    font-size:0.9rem;
+    height:18px;
+    margin-bottom:6px;
+    font-weight:600;
+  }
+
+  /* ---------- MAIN SITE ---------- */
+  #site{
+    position:relative;
+    z-index:1;
+    opacity:0;
+    transition: opacity 1s ease;
+  }
+  #site.show{ opacity:1; }
+
+  .section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:80px 20px;
+    position:relative;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-family:'Baloo 2';
+    font-size:0.85rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color: var(--pink-deeper);
+    background: rgba(255,255,255,0.6);
+    padding:6px 18px;
+    border-radius:999px;
+    margin-bottom:18px;
+    display:inline-block;
+    box-shadow: 0 2px 10px rgba(200,140,170,0.15);
+  }
+
+  .section h2.display{
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--pink-deeper);
+    margin-bottom:14px;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+  }
+
+  .section .sub{
+    color: var(--ink-soft);
+    font-size:1.05rem;
+    max-width:560px;
+    margin-bottom:36px;
+    line-height:1.6;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.6), transparent 60%);
+  }
+  .hero-emoji-ring{
+    font-size:2.4rem;
+    margin-bottom:20px;
+    animation: gentleBounce 3s ease-in-out infinite;
+  }
+  @keyframes gentleBounce{
+    0%,100%{transform: translateY(0);}
+    50%{transform: translateY(-14px);}
+  }
+  .hero-title{
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    color: var(--pink-deeper);
+    line-height:1.15;
+    text-shadow: 3px 3px 0 rgba(255,255,255,0.7);
+  }
+  .hero-title .name{
+    display:block;
+    background: linear-gradient(90deg, #f082ac, #c9a3f5, #7fc8ec);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub{
+    font-family:'Caveat', cursive;
+    font-size:1.6rem;
+    color: var(--ink);
+    margin:18px 0 30px;
+  }
+  .scroll-cue{
+    margin-top:40px;
+    font-size:0.9rem;
+    color: var(--ink-soft);
+    animation: gentleBounce 2s ease-in-out infinite;
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  #countdown-section{
+    background: linear-gradient(160deg, var(--sky), var(--lilac));
+  }
+  .countdown-grid{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:34px;
+  }
+  .count-box{
+    background: rgba(255,255,255,0.85);
+    border-radius:22px;
+    padding:22px 24px;
+    min-width:100px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid white;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+  .count-box:hover{ transform: rotateY(8deg) translateY(-4px); }
+  .count-num{
+    font-family:'Baloo 2';
+    font-size:2.6rem;
+    color: var(--pink-deeper);
+    font-weight:800;
+  }
+  .count-label{
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color: var(--ink-soft);
+    margin-top:4px;
+  }
+
+  .countdown-celebrate{
+    display:none;
+  }
+  .countdown-celebrate.active{
+    display:block;
+  }
+
+  /* ---------- GAMES ---------- */
+  #games-section{
+    background: linear-gradient(160deg, var(--mint), var(--pink));
+  }
+  .games-tabs{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:30px;
+  }
+  .tab-btn{
+    font-family:'Baloo 2';
+    background: rgba(255,255,255,0.7);
+    border:2px solid transparent;
+    padding:10px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:0.95rem;
+    color: var(--ink);
+    transition: all 0.25s ease;
+  }
+  .tab-btn.active{
+    background: var(--pink-deeper);
+    color:white;
+    border-color:white;
+    box-shadow: var(--shadow-soft);
+  }
+  .game-panel{
+    display:none;
+    background: rgba(255,255,255,0.75);
+    border-radius: var(--radius);
+    padding: 34px 28px;
+    max-width: 560px;
+    width:100%;
+    box-shadow: var(--shadow-soft);
+  }
+  .game-panel.active{ display:flex; flex-direction:column; align-items:center; }
+
+  /* tic tac toe */
+  .ttt-board{
+    display:grid;
+    grid-template-columns: repeat(3, 84px);
+    grid-template-rows: repeat(3, 84px);
+    gap:10px;
+    margin: 10px 0 18px;
+  }
+  .ttt-cell{
+    background: white;
+    border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.2rem;
+    cursor:pointer;
+    box-shadow: 0 4px 10px rgba(200,150,180,0.2);
+    transition: transform 0.15s ease;
+    user-select:none;
+  }
+  .ttt-cell:hover{ transform: scale(1.06); background:#fff5f8; }
+  .ttt-status{
+    font-family:'Baloo 2';
+    color: var(--pink-deeper);
+    margin-bottom:8px;
+    font-size:1.1rem;
+    min-height:26px;
+  }
+
+  /* memory match */
+  .match-board{
+    display:grid;
+    grid-template-columns: repeat(4, 74px);
+    gap:10px;
+    margin:10px 0 18px;
+  }
+  .match-card{
+    width:74px; height:74px;
+    border-radius:16px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--lilac-deep));
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem;
+    cursor:pointer;
+    box-shadow: 0 4px 10px rgba(200,150,180,0.25);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+    position:relative;
+  }
+  .match-card .face{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    backface-visibility:hidden;
+    border-radius:16px;
+  }
+  .match-card .front{ background: linear-gradient(135deg, var(--pink-deep), var(--lilac-deep)); }
+  .match-card .back{ background:white; transform: rotateY(180deg); }
+  .match-card.flipped{ transform: rotateY(180deg); }
+  .match-card.matched .back{ background: var(--mint-deep); }
+
+  .match-status{
+    font-family:'Baloo 2';
+    color: var(--pink-deeper);
+    margin-bottom:8px;
+  }
+
+  /* word jumble */
+  .jumble-word{
+    font-family:'Baloo 2';
+    font-size:2.4rem;
+    letter-spacing:6px;
+    color: var(--pink-deeper);
+    background:white;
+    padding:14px 28px;
+    border-radius:18px;
+    margin:14px 0;
+    box-shadow: var(--shadow-soft);
+  }
+  .jumble-input{
+    padding:12px 18px;
+    border-radius:14px;
+    border:2px solid var(--pink-deep);
+    font-family:'Quicksand';
+    font-size:1.1rem;
+    text-align:center;
+    margin-bottom:12px;
+    outline:none;
+  }
+  .jumble-hint{
+    font-size:0.85rem;
+    color: var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .jumble-feedback{
+    font-family:'Baloo 2';
+    min-height:24px;
+    color: var(--pink-deeper);
+    margin-bottom:10px;
+  }
+  .btn-row{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .btn-small{
+    font-family:'Baloo 2';
+    font-size:0.9rem;
+    padding:9px 20px;
+    border:none;
+    border-radius:14px;
+    background: white;
+    color: var(--pink-deeper);
+    border:2px solid var(--pink-deep);
+    cursor:pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-small:hover{ background: var(--pink-deep); color:white; }
+
+  /* ---------- CAKE ---------- */
+  #cake-section{
+    background: linear-gradient(160deg, var(--pink), var(--sky));
+    perspective: 1200px;
+  }
+  .cake-stage{
+    position:relative;
+    width: 320px;
+    height: 300px;
+    margin: 10px auto 26px;
+    transform-style: preserve-3d;
+  }
+  .plate{
+    position:absolute;
+    bottom:0; left:50%;
+    transform: translateX(-50%);
+    width:300px; height:34px;
+    background: radial-gradient(ellipse at center, #ffffff, #f3d9e4);
+    border-radius:50%;
+    box-shadow: 0 10px 24px rgba(180,120,160,0.35), inset 0 2px 6px rgba(255,255,255,0.9);
+  }
+  .cake{
+    position:absolute;
+    bottom:26px; left:50%;
+    transform: translateX(-50%);
+    width:220px;
+    transform-style: preserve-3d;
+  }
+  .tier{
+    position:relative;
+    border-radius:14px;
+    box-shadow: inset 0 -10px 18px rgba(0,0,0,0.08), 0 10px 18px rgba(180,120,160,0.25);
+    background: linear-gradient(180deg, #ffd7e6 0%, #ffc0d8 60%, #f7a8c4 100%);
+  }
+  .tier.bottom{ width:220px; height:80px; }
+  .tier.top{ width:150px; height:64px; margin: -14px auto 0; background: linear-gradient(180deg, #fff0f5 0%, #ffd7e6 60%, #ffbdd6 100%); }
+  .drip{
+    position:absolute; top:0; left:0; right:0; height:20px;
+    background:
+      radial-gradient(circle at 8% 0, transparent 6px, #ffe9f1 6px) top left/22px 20px repeat-x,
+      linear-gradient(180deg, #ffe9f1, transparent);
+    border-radius:14px 14px 0 0;
+  }
+  .slice-cut{
+    position:absolute; top:6px; left:50%; width:2px; height:calc(100% - 12px);
+    background: rgba(160,90,120,0.25);
+    transform: translateX(-50%);
+    display:none;
+  }
+  .cake.sliced .slice-cut{ display:block; }
+  .cake.sliced .tier.bottom{
+    clip-path: polygon(0 0, 46% 0, 40% 100%, 0 100%, 0 0, 54% 0, 100% 0, 100% 100%, 60% 100%, 54% 0);
+  }
+  .candle{
+    position:absolute;
+    bottom:100%;
+    width:8px; height:34px;
+    background: repeating-linear-gradient(180deg, #fff, #fff 5px, #ffd166 5px, #ffd166 10px);
+    border-radius:3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .candle:nth-of-type(1){ left:30%; }
+  .candle:nth-of-type(2){ left:47%; }
+  .candle:nth-of-type(3){ left:64%; }
+  .flame{
+    position:absolute; top:-20px; left:50%; transform: translateX(-50%);
+    width:12px; height:20px;
+    background: radial-gradient(circle at 50% 70%, #fff6b0, #ffb703 60%, #fb5607 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px #ffb703);
+    transform-origin: bottom center;
+  }
+  @keyframes flicker{
+    0%{ transform: translateX(-50%) scale(1) rotate(-3deg); }
+    100%{ transform: translateX(-50%) scale(1.15) rotate(3deg); }
+  }
+  .flame.out{ display:none; }
+  .smoke{
+    position:absolute; top:-24px; left:50%;
+    width:4px; height:4px;
+    background: rgba(180,180,180,0.5);
+    border-radius:50%;
+    opacity:0;
+  }
+  .smoke.show{
+    animation: smokeRise 1.6s ease-out forwards;
+  }
+  @keyframes smokeRise{
+    0%{ opacity:0.7; transform: translate(-50%, 0) scale(1); }
+    100%{ opacity:0; transform: translate(-50%, -40px) scale(3); }
+  }
+
+  .cake-actions{
+    display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:12px;
+  }
+  .cake-msg{
+    font-family:'Caveat';
+    font-size:1.4rem;
+    color: var(--pink-deeper);
+    margin-top:16px;
+    min-height:30px;
+  }
+  .confetti-piece{
+    position:fixed;
+    top:-20px;
+    width:10px; height:14px;
+    z-index:200;
+    pointer-events:none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{ transform: translateY(110vh) rotate(720deg); opacity:0.3; }
+  }
+
+  /* ---------- GIFTS ---------- */
+  #gifts-section{
+    background: linear-gradient(160deg, var(--lilac), var(--mint));
+  }
+  .gifts-row{
+    display:flex; gap:26px; flex-wrap:wrap; justify-content:center; margin-top:10px;
+  }
+  .gift-box{
+    width:180px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 22px;
+    padding:20px 16px 24px;
+    box-shadow: var(--shadow-soft);
+    cursor:pointer;
+    perspective: 800px;
+    transition: transform 0.3s ease;
+  }
+  .gift-box:hover{ transform: translateY(-8px) rotate(-1deg); }
+  .gift-visual{
+    font-size:3.4rem;
+    margin-bottom:10px;
+    transition: transform 0.4s ease;
+  }
+  .gift-box:hover .gift-visual{ transform: scale(1.15) rotate(6deg); }
+  .gift-name{
+    font-family:'Baloo 2';
+    color: var(--pink-deeper);
+    font-size:1rem;
+    margin-bottom:6px;
+  }
+  .gift-desc{
+    font-size:0.82rem;
+    color: var(--ink-soft);
+    line-height:1.4;
+  }
+  .gift-gif{
+    width:100%;
+    border-radius:14px;
+    margin-top:10px;
+    display:none;
+    box-shadow: 0 4px 10px rgba(180,120,160,0.2);
+  }
+  .gift-box.opened .gift-gif{ display:block; }
+  .gift-box.opened .gift-visual{ animation: giftPop 0.5s ease; }
+  @keyframes giftPop{
+    0%{ transform: scale(0.7) rotate(0deg); }
+    60%{ transform: scale(1.25) rotate(10deg); }
+    100%{ transform: scale(1) rotate(0deg); }
+  }
+
+  /* ---------- FINAL WISH ---------- */
+  #final-section{
+    background: linear-gradient(160deg, var(--pink), var(--lilac), var(--sky));
+    min-height:90vh;
+  }
+  .final-card{
+    background: rgba(255,255,255,0.75);
+    border-radius: 32px;
+    padding: 46px 38px;
+    max-width:600px;
+    box-shadow: var(--shadow-deep);
+    position:relative;
+  }
+  .final-card::before{
+    content:"🎀";
+    position:absolute; top:-26px; left:50%; transform: translateX(-50%);
+    font-size:2.4rem;
+  }
+  .final-script{
+    font-family:'Caveat';
+    font-size:2rem;
+    color: var(--pink-deeper);
+    line-height:1.5;
+    margin-bottom:10px;
+  }
+  .final-sign{
+    font-family:'Caveat';
+    font-size:1.6rem;
+    color: var(--ink);
+    margin-top:18px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px;
+    color: var(--ink-soft);
+    font-size:0.85rem;
+  }
+
+  @media (max-width:480px){
+    .ttt-board{ grid-template-columns: repeat(3, 72px); grid-template-rows: repeat(3, 72px); }
+    .match-board{ grid-template-columns: repeat(4, 60px); }
+    .match-card{ width:60px; height:60px; font-size:1.5rem; }
+    .cake-stage{ transform: scale(0.85); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg-float"></div>
+
+<!-- ============ GATE 1: MAIN PASSWORD ============ -->
+<div class="gate" id="gate1">
+  <div class="gate-card">
+    <div class="lock-icon">🔐</div>
+    <h2>A secret little world 🌸</h2>
+    <p>This whole website is locked just for you, jeeyudii. Type the password to open it 🧿✨</p>
+    <div class="error-msg" id="gate1-error">&nbsp;</div>
+    <input type="password" class="pass-input" id="gate1-input" placeholder="Enter password" maxlength="10" autocomplete="off">
+    <br>
+    <button class="btn" id="gate1-btn">Unlock 🎀</button>
+    <div class="hint">psst… it's a special date 🥰</div>
+  </div>
+</div>
+
+<!-- ============ GATE 2: EARLY-ACCESS PASSWORD (auto-bypasses once countdown hits 0) ============ -->
+<div class="gate hidden" id="gate2">
+  <div class="gate-card">
+    <div class="lock-icon">🫧</div>
+    <h2>Almost there…</h2>
+    <p id="gate2-copy">The countdown isn't over yet. If you know the magic words, whisper them here to peek early 🧿✨<br>Otherwise, come back once the clock hits zero!</p>
+
+    <div class="countdown-grid" id="gate2-countdown-grid" style="margin-bottom:24px;">
+      <div class="count-box"><div class="count-num" id="gate2-cd-days">--</div><div class="count-label">days</div></div>
+      <div class="count-box"><div class="count-num" id="gate2-cd-hours">--</div><div class="count-label">hours</div></div>
+      <div class="count-box"><div class="count-num" id="gate2-cd-mins">--</div><div class="count-label">mins</div></div>
+      <div class="count-box"><div class="count-num" id="gate2-cd-secs">--</div><div class="count-label">secs</div></div>
+    </div>
+
+    <div class="error-msg" id="gate2-error">&nbsp;</div>
+    <input type="password" class="pass-input" id="gate2-input" placeholder="the magic words..." autocomplete="off">
+    <br>
+    <button class="btn" id="gate2-btn">Unlock 💫</button>
+  </div>
+</div>
+
+<!-- ============ MAIN SITE ============ -->
+<div id="site">
+
+  <!-- HERO -->
+  <section class="section" id="hero">
+    <div class="hero-emoji-ring">🦋 🌸 🧸 🎀 🫧</div>
+    <div class="eyebrow">You made it in ✨</div>
+    <h1 class="hero-title">Happy Birthday<span class="name">mari Jeeyu </span></h1>
+    <p class="hero-sub">welcome to your very own tiny corner of the internet 🍰💌</p>
+    <div class="scroll-cue">↓ scroll down for a surprise ↓</div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="section" id="countdown-section">
+    <div class="eyebrow">the wait is real 🧿</div>
+    <h2 class="display">Counting down to YOUR day</h2>
+    <p class="sub">Every second is bringing us closer to September 1st 🎂</p>
+
+    <div id="countdown-active">
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="count-box"><div class="count-num" id="cd-days">--</div><div class="count-label">days</div></div>
+        <div class="count-box"><div class="count-num" id="cd-hours">--</div><div class="count-label">hours</div></div>
+        <div class="count-box"><div class="count-num" id="cd-mins">--</div><div class="count-label">mins</div></div>
+        <div class="count-box"><div class="count-num" id="cd-secs">--</div><div class="count-label">secs</div></div>
+      </div>
+    </div>
+
+    <div class="countdown-celebrate" id="countdown-celebrate">
+      <div class="hero-emoji-ring">🎉🎂🎉</div>
+      <h2 class="display">IT'S HERE!!</h2>
+      <p class="sub script" style="font-size:1.4rem;">happy happy birthday, Jeeyu 🥂✨ keep scrolling for your cake, games & gifts!</p>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="section" id="games-section">
+    <div class="eyebrow">just for fun 🐚</div>
+    <h2 class="display">Birthday Game Zone</h2>
+    <p class="sub">A little arcade made just for you. Pick a game and play as long as you like 🎀</p>
+
+    <div class="games-tabs">
+      <button class="tab-btn active" data-tab="ttt">✖️⭕ Tic Tac Toe</button>
+      <button class="tab-btn" data-tab="match">🧸 Emoji Match</button>
+      <button class="tab-btn" data-tab="jumble">🔤 Word Jumble</button>
+    </div>
+
+    <!-- Tic Tac Toe -->
+    <div class="game-panel active" id="panel-ttt">
+      <div class="ttt-status" id="ttt-status">Your turn! You're 🌸, I'm 🦋</div>
+      <div class="ttt-board" id="ttt-board"></div>
+      <button class="btn-small" id="ttt-reset">Play again 🔁</button>
+    </div>
+
+    <!-- Emoji Match -->
+    <div class="game-panel" id="panel-match">
+      <div class="match-status" id="match-status">Find all the matching pairs 🫧</div>
+      <div class="match-board" id="match-board"></div>
+      <button class="btn-small" id="match-reset">New shuffle 🔁</button>
+    </div>
+
+    <!-- Word Jumble -->
+    <div class="game-panel" id="panel-jumble">
+      <div class="match-status">Unscramble the birthday word 🎀</div>
+      <div class="jumble-word" id="jumble-word">------</div>
+      <div class="jumble-hint" id="jumble-hint">hint: something sweet 🍰</div>
+      <input type="text" class="jumble-input" id="jumble-input" placeholder="type your answer" autocomplete="off">
+      <div class="jumble-feedback" id="jumble-feedback">&nbsp;</div>
+      <div class="btn-row">
+        <button class="btn-small" id="jumble-check">Check ✅</button>
+        <button class="btn-small" id="jumble-skip">New word 🔁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAKE -->
+  <section class="section" id="cake-section">
+    <div class="eyebrow">make a wish 🥂</div>
+    <h2 class="display">Cut the cake, Jeeyu!</h2>
+    <p class="sub">Blow out the candles first, then cut yourself a slice 🍰</p>
+
+    <div class="cake-stage">
+      <div class="cake" id="cake">
+        <div class="candle" style="left:30%"><div class="flame" id="flame1"></div><div class="smoke" id="smoke1"></div></div>
+        <div class="candle" style="left:47%"><div class="flame" id="flame2"></div><div class="smoke" id="smoke2"></div></div>
+        <div class="candle" style="left:64%"><div class="flame" id="flame3"></div><div class="smoke" id="smoke3"></div></div>
+        <div class="tier top"><div class="drip"></div></div>
+        <div class="tier bottom"><div class="drip"></div><div class="slice-cut"></div></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+
+    <div class="cake-actions">
+      <button class="btn" id="blow-btn">Blow out candles 💨</button>
+      <button class="btn" id="cut-btn" disabled>Cut the cake 🔪</button>
+    </div>
+    <div class="cake-msg" id="cake-msg">&nbsp;</div>
+  </section>
+
+  <!-- GIFTS -->
+  <section class="section" id="gifts-section">
+    <div class="eyebrow">for you, always 🎁</div>
+    <h2 class="display">Here are some gifts for my betu</h2>
+    <p class="sub">Tap each box to unwrap it 🫶</p>
+
+    <div class="gifts-row">
+      <div class="gift-box" data-gift="teddy">
+        <div class="gift-visual">🧸</div>
+        <div class="gift-name">A soft teddy</div>
+        <div class="gift-desc">to hug on days you miss me</div>
+        <img class="gift-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN253cG9qZDR2MjcyOW1ja3M3Nzk3cjFjYnhhN2thOTU2YnQzc2hzMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/diAhf8bYer76E/giphy.gif">
+      </div>
+      <div class="gift-box" data-gift="choco">
+        <div class="gift-visual">🍫</div>
+        <div class="gift-name">Chocolates</div>
+        <div class="gift-desc">because you deserve something sweet</div>
+        <img class="gift-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTlycXozaTM2Nmx1MThlcHQ4MWpvNDJzbnRoeDE2djU5Ym9hY3B6byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/K2R3rlcTC76p8WSGuc/giphy.gif" alt="chocolate">
+      </div>
+      <div class="gift-box" data-gift="toy">
+        <div class="gift-visual">🐰</div>
+        <div class="gift-name">A tiny soft toy</div>
+        <div class="gift-desc">sending you the biggest hug 🫂</div>
+        <img class="gift-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHk5dGRqanJqd2MxZXExcGlxczdxbXcxd20weTNudzN0Zzh0MDYwOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Ie4CIIvQS0bk3zwZlM/giphy.gif" alt="teddy bear hug" alt="cute hug">
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL WISH -->
+  <section class="section" id="final-section">
+    <div class="final-card">
+      <p class="final-script">
+        Happy birthday to the life of my world 🥹💗<br>
+        thank you for every laugh, every late night talk, and every little memory 🌸<br>
+        I hope this year brings you so much joy, so many sweet surprises, and everything your heart is quietly hoping for 🧿✨
+      </p>
+      <div class="final-sign">I love you a lot, Jeeyu 🎀🫶<br>— yours, Neel</div>
+    </div>
+  </section>
+
+  <footer>made with 🫶 just for you, Jeeyu</footer>
+</div>
+
+<script>
+(function(){
+  // ---------- Floating background emojis ----------
+  const floatEmojis = ['🦋','🌸','🎀','🧿','🫧','🐚','✨','🥰'];
+  const bgFloat = document.getElementById('bg-float');
+  for(let i=0;i<18;i++){
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (16 + Math.random()*22) + 'px';
+    el.style.animationDuration = (10 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*10) + 's';
+    bgFloat.appendChild(el);
+  }
+
+  // ---------- Countdown target: Sept 1 2026, 00:00 IST ----------
+  const targetUTC = Date.UTC(2026, 8, 1, 0, 0, 0) - (5.5*60*60*1000);
+
+  function isBirthdayLive(){
+    return Date.now() >= targetUTC;
+  }
+
+  // ---------- GATE 1 ----------
+  const gate1 = document.getElementById('gate1');
+  const gate1Input = document.getElementById('gate1-input');
+  const gate1Btn = document.getElementById('gate1-btn');
+  const gate1Error = document.getElementById('gate1-error');
+  const site = document.getElementById('site');
+
+  // ---------- GATE 2 ----------
+  const gate2 = document.getElementById('gate2');
+  const gate2Input = document.getElementById('gate2-input');
+  const gate2Btn = document.getElementById('gate2-btn');
+  const gate2Error = document.getElementById('gate2-error');
+  const gate2Copy = document.getElementById('gate2-copy');
+
+  function revealSite(){
+    gate2.classList.add('hidden');
+    site.classList.add('show');
+  }
+
+  function afterGate1(){
+    // Gate 1 passed. Decide whether Gate 2 is needed.
+    if(isBirthdayLive()){
+      // Countdown already finished -> auto-bypass gate 2, go straight to site
+      revealSite();
+    } else {
+      // Countdown still running -> must show gate 2
+      gate2.classList.remove('hidden');
+    }
+  }
+
+  function tryGate1(){
+    if(gate1Input.value.trim() === '0109'){
+      gate1.classList.add('hidden');
+      gate1Error.textContent = '\u00A0';
+      afterGate1();
+    } else {
+      gate1Error.textContent = "hmm, that's not quite it 🥺 try again!";
+      gate1Input.classList.remove('shake');
+      void gate1Input.offsetWidth;
+      gate1Input.classList.add('shake');
+      gate1Input.value = '';
+    }
+  }
+  gate1Btn.addEventListener('click', tryGate1);
+  gate1Input.addEventListener('keydown', e => { if(e.key === 'Enter') tryGate1(); });
+
+  function tryGate2(){
+    if(gate2Input.value.trim().toLowerCase() === 'i love you mariii bakudiii'){
+      gate2Error.textContent = '\u00A0';
+      revealSite();
+    } else {
+      gate2Error.textContent = "not quite the magic words 🥺 try again";
+      gate2Input.classList.remove('shake');
+      void gate2Input.offsetWidth;
+      gate2Input.classList.add('shake');
+      gate2Input.value = '';
+    }
+  }
+  gate2Btn.addEventListener('click', tryGate2);
+  gate2Input.addEventListener('keydown', e => { if(e.key === 'Enter') tryGate2(); });
+
+  // ---------- COUNTDOWN DISPLAY (inside the site, once unlocked) ----------
+  const countdownActive = document.getElementById('countdown-active');
+  const countdownCelebrate = document.getElementById('countdown-celebrate');
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+
+  let timerInterval = null;
+
+  // Gate 2's own countdown number elements
+  const g2cdDays = document.getElementById('gate2-cd-days');
+  const g2cdHours = document.getElementById('gate2-cd-hours');
+  const g2cdMins = document.getElementById('gate2-cd-mins');
+  const g2cdSecs = document.getElementById('gate2-cd-secs');
+
+  function showCelebration(){
+    countdownActive.style.display = 'none';
+    countdownCelebrate.classList.add('active');
+    if(timerInterval) clearInterval(timerInterval);
+  }
+
+  function updateCountdown(){
+    const now = Date.now();
+    const diff = targetUTC - now;
+    if(diff <= 0){
+      cdDays.textContent = '00';
+      cdHours.textContent = '00';
+      cdMins.textContent = '00';
+      cdSecs.textContent = '00';
+      g2cdDays.textContent = '00';
+      g2cdHours.textContent = '00';
+      g2cdMins.textContent = '00';
+      g2cdSecs.textContent = '00';
+      showCelebration();
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    cdDays.textContent = days;
+    cdHours.textContent = String(hours).padStart(2,'0');
+    cdMins.textContent = String(mins).padStart(2,'0');
+    cdSecs.textContent = String(secs).padStart(2,'0');
+    g2cdDays.textContent = days;
+    g2cdHours.textContent = String(hours).padStart(2,'0');
+    g2cdMins.textContent = String(mins).padStart(2,'0');
+    g2cdSecs.textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  timerInterval = setInterval(updateCountdown, 1000);
+
+  // If the user is sitting on gate 2 when the clock ticks over to 0,
+  // auto-unlock them without needing the password.
+  setInterval(() => {
+    if(!gate2.classList.contains('hidden') && isBirthdayLive()){
+      gate2Copy.textContent = "It's here! 🎉 Unlocking automatically...";
+      setTimeout(revealSite, 900);
+    }
+  }, 1000);
+
+  // ---------- GAMES: TABS ----------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.game-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---------- TIC TAC TOE ----------
+  const tttBoard = document.getElementById('ttt-board');
+  const tttStatus = document.getElementById('ttt-status');
+  const tttResetBtn = document.getElementById('ttt-reset');
+  let tttCells = Array(9).fill(null);
+  let tttGameOver = false;
+  const HUMAN = '🌸', AI = '🦋';
+
+  function renderTTT(){
+    tttBoard.innerHTML = '';
+    tttCells.forEach((val, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'ttt-cell';
+      cell.textContent = val || '';
+      cell.addEventListener('click', () => handleTTTClick(idx));
+      tttBoard.appendChild(cell);
+    });
+  }
+
+  function checkWinner(board){
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for(const [a,b,c] of lines){
+      if(board[a] && board[a]===board[b] && board[b]===board[c]) return board[a];
+    }
+    if(board.every(c => c)) return 'draw';
+    return null;
+  }
+
+  function handleTTTClick(idx){
+    if(tttGameOver || tttCells[idx]) return;
+    tttCells[idx] = HUMAN;
+    renderTTT();
+    let winner = checkWinner(tttCells);
+    if(winner){ return endTTT(winner); }
+
+    // simple AI: try win, block, else random/center/corner
+    setTimeout(() => {
+      const aiMove = getAIMove();
+      if(aiMove !== -1){
+        tttCells[aiMove] = AI;
+        renderTTT();
+      }
+      winner = checkWinner(tttCells);
+      if(winner){ endTTT(winner); }
+      else { tttStatus.textContent = "Your turn! You're 🌸, I'm 🦋"; }
+    }, 400);
+    tttStatus.textContent = "Thinking... 🤔";
+  }
+
+  function getAIMove(){
+    const empty = tttCells.map((v,i)=>v?null:i).filter(v=>v!==null);
+    // try to win
+    for(const i of empty){
+      const copy = [...tttCells]; copy[i]=AI;
+      if(checkWinner(copy)===AI) return i;
+    }
+    // block human
+    for(const i of empty){
+      const copy = [...tttCells]; copy[i]=HUMAN;
+      if(checkWinner(copy)===HUMAN) return i;
+    }
+    if(tttCells[4]===null) return 4;
+    const corners = [0,2,6,8].filter(i=>tttCells[i]===null);
+    if(corners.length) return corners[Math.floor(Math.random()*corners.length)];
+    return empty.length ? empty[Math.floor(Math.random()*empty.length)] : -1;
+  }
+
+  function endTTT(winner){
+    tttGameOver = true;
+    if(winner==='draw') tttStatus.textContent = "It's a tie! 🤝 so close!";
+    else if(winner===HUMAN) tttStatus.textContent = "You won!! 🎉🌸 amazing!";
+    else tttStatus.textContent = "I got this one 🦋 rematch?";
+  }
+
+  tttResetBtn.addEventListener('click', () => {
+    tttCells = Array(9).fill(null);
+    tttGameOver = false;
+    tttStatus.textContent = "Your turn! You're 🌸, I'm 🦋";
+    renderTTT();
+  });
+  renderTTT();
+
+  // ---------- EMOJI MATCH ----------
+  const rareEmojis = ['🐚','🧿','🫧','🦢','🪼','🍡','🧁','🪺'];
+  const matchBoard = document.getElementById('match-board');
+  const matchStatus = document.getElementById('match-status');
+  const matchResetBtn = document.getElementById('match-reset');
+  let matchCards = [];
+  let flippedCards = [];
+  let matchedCount = 0;
+  let matchLock = false;
+
+  function shuffle(arr){
+    for(let i=arr.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]] = [arr[j],arr[i]];
+    }
+    return arr;
+  }
+
+  function buildMatchGame(){
+    matchCards = shuffle([...rareEmojis, ...rareEmojis]);
+    flippedCards = [];
+    matchedCount = 0;
+    matchLock = false;
+    matchStatus.textContent = "Find all the matching pairs 🫧";
+    matchBoard.innerHTML = '';
+    matchCards.forEach((emoji, idx) => {
+      const card = document.createElement('div');
+      card.className = 'match-card';
+      card.dataset.idx = idx;
+      card.innerHTML = `
+        <div class="face front"></div>
+        <div class="face back">${emoji}</div>
+      `;
+      card.addEventListener('click', () => handleMatchClick(card, idx, emoji));
+      matchBoard.appendChild(card);
+    });
+  }
+
+  function handleMatchClick(card, idx, emoji){
+    if(matchLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+    flippedCards.push({card, idx, emoji});
+    if(flippedCards.length === 2){
+      matchLock = true;
+      const [first, second] = flippedCards;
+      if(first.emoji === second.emoji){
+        first.card.classList.add('matched');
+        second.card.classList.add('matched');
+        matchedCount++;
+        flippedCards = [];
+        matchLock = false;
+        if(matchedCount === rareEmojis.length){
+          matchStatus.textContent = "You matched them all!! 🎉🐚 so good!";
+        }
+      } else {
+        setTimeout(() => {
+          first.card.classList.remove('flipped');
+          second.card.classList.remove('flipped');
+          flippedCards = [];
+          matchLock = false;
+        }, 700);
+      }
+    }
+  }
+
+  matchResetBtn.addEventListener('click', buildMatchGame);
+  buildMatchGame();
+
+  // ---------- WORD JUMBLE ----------
+  const jumbleWords = [
+    {word:'BIRTHDAY', hint:"the reason we're celebrating today 🎉"},
+    {word:'CAKE', hint:"soft, sweet, and has candles on top 🍰"},
+    {word:'FRIEND', hint:"what you are to me, always 🫶"},
+    {word:'BALLOON', hint:"floats in the air and pops if you're not careful 🎈"},
+    {word:'GIFT', hint:"something wrapped up just for you 🎁"},
+    {word:'CANDLE', hint:"you blow this out and make a wish 🕯️"},
+    {word:'SPARKLE', hint:"what your smile does today ✨"},
+    {word:'HUG', hint:"what I wish I could give you right now 🫂"}
+  ];
+  let currentJumble = null;
+  const jumbleWordEl = document.getElementById('jumble-word');
+  const jumbleHintEl = document.getElementById('jumble-hint');
+  const jumbleInput = document.getElementById('jumble-input');
+  const jumbleFeedback = document.getElementById('jumble-feedback');
+  const jumbleCheckBtn = document.getElementById('jumble-check');
+  const jumbleSkipBtn = document.getElementById('jumble-skip');
+
+  function scrambleWord(word){
+    let letters = word.split('');
+    let scrambled;
+    do{
+      scrambled = shuffle([...letters]).join('');
+    } while(scrambled === word && word.length > 1);
+    return scrambled;
+  }
+
+  function newJumble(){
+    currentJumble = jumbleWords[Math.floor(Math.random()*jumbleWords.length)];
+    jumbleWordEl.textContent = scrambleWord(currentJumble.word);
+    jumbleHintEl.textContent = 'hint: ' + currentJumble.hint;
+    jumbleInput.value = '';
+    jumbleFeedback.textContent = '\u00A0';
+  }
+
+  function checkJumble(){
+    if(!currentJumble) return;
+    if(jumbleInput.value.trim().toUpperCase() === currentJumble.word){
+      jumbleFeedback.textContent = "yesss that's right! 🎉🌸";
+      setTimeout(newJumble, 1200);
+    } else {
+      jumbleFeedback.textContent = "not quite, try again 🥺";
+    }
+  }
+
+  jumbleCheckBtn.addEventListener('click', checkJumble);
+  jumbleSkipBtn.addEventListener('click', newJumble);
+  jumbleInput.addEventListener('keydown', e => { if(e.key==='Enter') checkJumble(); });
+  newJumble();
+
+  // ---------- CAKE ----------
+  const blowBtn = document.getElementById('blow-btn');
+  const cutBtn = document.getElementById('cut-btn');
+  const cakeMsg = document.getElementById('cake-msg');
+  const cakeEl = document.getElementById('cake');
+  const flames = [document.getElementById('flame1'), document.getElementById('flame2'), document.getElementById('flame3')];
+  const smokes = [document.getElementById('smoke1'), document.getElementById('smoke2'), document.getElementById('smoke3')];
+
+  blowBtn.addEventListener('click', () => {
+    flames.forEach((f, i) => {
+      setTimeout(() => {
+        f.classList.add('out');
+        smokes[i].classList.add('show');
+      }, i*150);
+    });
+    cakeMsg.textContent = "make a wish, Jeeyu 🌟🤍";
+    blowBtn.disabled = true;
+    cutBtn.disabled = false;
+  });
+
+  cutBtn.addEventListener('click', () => {
+    cakeEl.classList.add('sliced');
+    cakeMsg.textContent = "here's your first slice 🍰 happy birthday!!";
+    cutBtn.disabled = true;
+    launchConfetti();
+  });
+
+  function launchConfetti(){
+    const colors = ['#f7a8c4','#cbb2f0','#a9dcf7','#a9e6c1','#f4d58d'];
+    for(let i=0;i<60;i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random()*100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.animationDuration = (2.5 + Math.random()*2) + 's';
+      piece.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 5000);
+    }
+  }
+
+  // ---------- GIFTS ----------
+  const giftBoxes = document.querySelectorAll('.gift-box');
+  giftBoxes.forEach(box => {
+    box.addEventListener('click', () => {
+      box.classList.toggle('opened');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
